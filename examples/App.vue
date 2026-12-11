@@ -1,8 +1,15 @@
 <template>
   <div id="app" class="demo">
-    <h2>BaseSearch 组件测试</h2>
+    <h2>BaseSearch 组件测试（Vue 3 + Element Plus）</h2>
 
-    <base-search v-model="keyword" :status-value.sync="status" :loading="loading" @search="onSearch" @reset="onReset" />
+    <base-search
+      v-model="keyword"
+      v-model:status-value="status"
+      :loading="loading"
+      @search="onSearch"
+      @reset="onReset"
+      @clear="onClear"
+    />
 
     <div class="demo__result">
       <p>关键词：{{ keyword || '-' }}</p>
@@ -14,6 +21,7 @@
 </template>
 
 <script>
+import { ElMessage } from 'element-plus';
 import BaseSearch from '../src/index.vue';
 
 export default {
@@ -37,13 +45,16 @@ export default {
       this.lastParams = params;
       setTimeout(() => {
         this.loading = false;
-        this.$message.success(`搜索：${params.keyword || '(空)'} / 状态：${params.status || '全部'}`);
+        ElMessage.success(`搜索：${params.keyword || '(空)'} / 状态：${params.status || '全部'}`);
       }, 500);
     },
     onReset(params) {
       this.lastEvent = 'reset';
       this.lastParams = params;
-      this.$message.info('已重置');
+      ElMessage.info('已重置');
+    },
+    onClear() {
+      this.lastEvent = 'clear';
     }
   }
 };

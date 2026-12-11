@@ -7,10 +7,12 @@
       :placeholder="placeholder"
       :disabled="disabled"
       :size="size"
-      @keyup.enter.native="handleSearch"
+      @keyup.enter="handleSearch"
       @clear="handleClear"
     >
-      <i slot="prefix" class="el-input__icon el-icon-search"></i>
+      <template #prefix>
+        <el-icon class="base-search__prefix-icon"><Search /></el-icon>
+      </template>
     </el-input>
 
     <el-select
@@ -32,12 +34,14 @@
 
     <el-button
       type="primary"
-      icon="el-icon-search"
       :size="size"
       :disabled="disabled"
       :loading="loading"
       @click="handleSearch"
     >
+      <template #icon>
+        <Search />
+      </template>
       {{ searchText }}
     </el-button>
     <el-button
@@ -53,6 +57,8 @@
 </template>
 
 <script>
+import { Search } from '@element-plus/icons-vue';
+
 const DEFAULT_STATUS_OPTIONS = [
   { label: '全部', value: '' },
   { label: '启用', value: '1' },
@@ -61,8 +67,11 @@ const DEFAULT_STATUS_OPTIONS = [
 
 export default {
   name: 'BaseSearch',
+  components: {
+    Search
+  },
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: ''
     },
@@ -107,31 +116,32 @@ export default {
       default: false
     }
   },
+  emits: ['update:modelValue', 'update:statusValue', 'search', 'reset', 'clear'],
   data() {
     return {
-      keyword: this.value,
+      keyword: this.modelValue,
       status: this.statusValue
     };
   },
   watch: {
-    value(val) {
+    modelValue(val) {
       this.keyword = val;
     },
     keyword(val) {
-      this.$emit('input', val);
+      this.$emit('update:modelValue', val);
     },
     statusValue(val) {
       this.status = val;
     },
     status(val) {
-      this.$emit('update:statusValue', val);
+      this.$emit('update:statusValue', val == null ? '' : val);
     }
   },
   methods: {
     getParams() {
       return {
         keyword: this.keyword,
-        status: this.status
+        status: this.status == null ? '' : this.status
       };
     },
     handleSearch() {
