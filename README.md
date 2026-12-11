@@ -20,21 +20,40 @@ yarn add @gboat/base-upload
 
 # 使用
 
+> 当前分支已迁移至 **Vue 3 + Element Plus**，宿主项目需安装 `vue@^3.5.0`、`element-plus` 并引入 Element Plus 样式。
+
 ## 全局引入
 
 ```js
-import baseUpload from '@gboat/base-upload';
-Vue.use(baseUpload);
+import { createApp } from 'vue';
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+import BaseSearch from '@gboat/base-upload';
+import 'com-test/lib/com-test.css';
+
+const app = createApp(App);
+app.use(ElementPlus);
+app.use(BaseSearch);
+app.mount('#app');
 ```
 
 ## 页面引入
 
 ```js
-import baseUpload from '@gboat/base-upload';
-components: {
-    baseUpload;
-}
+import { BaseSearch } from '@gboat/base-upload';
+import 'com-test/lib/com-test.css';
+
+export default {
+    components: {
+        BaseSearch
+    }
+};
 ```
+
+## 双向绑定（Vue 3）
+
+- 关键词使用 `v-model="keyword"`（对应 `modelValue` / `update:modelValue`）。
+- 状态筛选使用 `v-model:status-value="status"`（替代 Vue 2 的 `:status-value.sync`）。
 
 注意：如果想独立引入 css 需要在 vue.config.js 中 css.extract 字段配置
 
